@@ -741,6 +741,40 @@ try {
   report('dbl-back:hold', dh.jump === true && dh.sleeping === false && dh2.sleeping === false, `jump=${dh.jump} holdSleep=${dh.sleeping} afterSleep=${dh2.sleeping}`);
   await closed('dbl-back:hold');
 
+  // ---- Away Off: double Back starts the TV's screensaver, not the built-in away screen (B) ----
+  await run(`(() => { window.__native = NATIVE; window.__sss = 0; window.NATIVE = { startSystemScreensaver: () => (window.__sss++, true) }; return true; })()`);
+  await run(`IDLE = 0; poke()`);
+  await reset();
+  await dbl(); await sleep(200);
+  const adOff = await run(AWAY);
+  report('ad-dbl-back:off', adOff.sss === 1 && adOff.sleeping === false && adOff.on === false, `sss=${adOff.sss} sleeping=${adOff.sleeping} on=${adOff.on}`);
+
+  await run(`window.__sss = 0; IDLE = 60000 * AWAY_MIN[J.away.i]; poke()`);
+  await reset();
+  await dbl(); await sleep(250);
+  const adOn = await run(AWAY);
+  report('ad-dbl-back:on', adOn.sleeping === true && adOn.sss === 0, `sleeping=${adOn.sleeping} sss=${adOn.sss}`);
+  await reset();
+
+  await run(`(() => { window.NATIVE = { startSystemScreensaver: () => (window.__sss++, false) }; return true; })()`);
+  await run(`IDLE = 0; poke()`);
+  await reset(); await run(`document.querySelectorAll('.hd-toast').forEach(t => t.remove())`);
+  await dbl(); await sleep(200);
+  const adFail = await run(AWAY);
+  await run(`window.NATIVE = null`);
+  await reset(); await run(`document.querySelectorAll('.hd-toast').forEach(t => t.remove())`);
+  await dbl(); await sleep(200);
+  const adNull = await run(AWAY);
+  report('ad-dbl-back:off-fail', adFail.sleeping === false && adFail.toasts > 0 && adNull.sleeping === false && adNull.toasts > 0, `false: toasts=${adFail.toasts} sleeping=${adFail.sleeping}; null: toasts=${adNull.toasts} sleeping=${adNull.sleeping}`);
+
+  await run(`(() => { window.NATIVE = window.__native; IDLE = 60000 * AWAY_MIN[J.away.i]; poke(); document.querySelectorAll('.hd-toast').forEach(t => t.remove()); delete window.__sss; return true; })()`);
+  await reset();
+  await dbl(); await sleep(250);
+  const adBack = await run(AWAY);
+  report('ad-dbl-back:restored', adBack.sleeping === true && adBack.sss === 0, `sleeping=${adBack.sleeping} sss=${adBack.sss}`);
+  await reset();
+  await closed('ad-dbl-back');
+
   code = fail === 0 ? 0 : 1;
   console.log(`SUMMARY pass=${pass} fail=${fail} xfail=${xfail} xpass=${xpass} total=${pass + fail + xfail + xpass}`);
 } catch (e) {

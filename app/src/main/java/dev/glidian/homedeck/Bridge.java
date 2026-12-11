@@ -486,6 +486,25 @@ final class Bridge {
         return "adb shell pm grant " + context.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS";
     }
 
+    // Away Off: ask the TV's own screensaver to start; read-only, never writes Settings.Secure
+    @JavascriptInterface
+    public boolean startSystemScreensaver() {
+        try {
+            ContentResolver cr = context.getContentResolver();
+            if (Settings.Secure.getInt(cr, "screensaver_enabled", 0) == 0) return false;
+            String components = Settings.Secure.getString(cr, "screensaver_components");
+            if (components == null || components.isEmpty()) return false;
+            Intent intent = new Intent(Intent.ACTION_MAIN)
+                .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (context.getPackageManager().resolveActivity(intent, 0) == null) return false;
+            context.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException e) {
+            return false;
+        }
+    }
+
     // ---------------------------------------------------------------- helpers
 
     private boolean start(Intent i) {

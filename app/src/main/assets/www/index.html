@@ -2246,6 +2246,11 @@
   function wake() { sleeping = false; bkAt = 0; clearInterval(driftTimer); endRain(); standby.classList.remove('on'); showHints(); flushPendingCall(); }
   const poke = () => { clearTimeout(idleTimer); if (IDLE) idleTimer = setTimeout(sleep, IDLE); };
   poke();
+  // Away Off -> the TV's own screensaver; otherwise the built-in away screen
+  const startAway = () => {
+    if (IDLE) return sleep();
+    if (!NATIVE || !NATIVE.startSystemScreensaver()) toast('warn', 'Away screen', 'No system screensaver', 'Pick one in Android settings, then try again.', 3000);
+  };
 
   const bootEl = $('boot');
   let booting = true;
@@ -2383,7 +2388,7 @@
       if (!escTimer) { bkAt = 0; return; }   // held into Jump To, or the press was taken by a pop-up / move / wake
       clearTimeout(escTimer); escTimer = null;
       const atHome = sec === 0 && !topPopup() && !moving, now = performance.now();
-      if (atHome && bkAt && now - bkAt < 450) { bkAt = 0; return sleep(); }
+      if (atHome && bkAt && now - bkAt < 450) { bkAt = 0; return startAway(); }
       bkAt = atHome ? now : 0;
       backUp();
     }

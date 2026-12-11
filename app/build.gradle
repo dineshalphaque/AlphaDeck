@@ -10,8 +10,8 @@ android {
         applicationId 'com.alphaque.alphadeck'
         minSdk 26
         targetSdk 34
-        versionCode 15
-        versionName '0.3-ad-15'
+        versionCode 16
+        versionName '0.3-ad-16'
     }
 
     buildTypes {

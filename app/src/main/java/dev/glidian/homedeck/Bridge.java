@@ -497,9 +497,22 @@ final class Bridge {
             Intent intent = new Intent(Intent.ACTION_MAIN)
                 .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (context.getPackageManager().resolveActivity(intent, 0) == null) return false;
-            context.startActivity(intent);
-            return true;
+            // Some TVs (Prism+ Q65 Ultra) have no Somnambulator; their screensaver answers the Assistant
+            // "sleep" action instead. start() is false only when a launch failed, so the fallback is
+            // tried exactly then; the handler is made visible by <queries> in the manifest.
+            Intent fallback = new Intent("com.google.android.pano.action.SLEEP")
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try {
+                if (start(intent)) return true;
+            } catch (Exception ignored) {
+                // Somnambulator missing or failing: try the TV's own SLEEP action instead
+            }
+            try {
+                return start(fallback);
+            } catch (Exception ignored) {
+                return false;
+            }
         } catch (Exception e) {   // settings, resolution and activity failures all end in false, never a crash
             return false;
         }

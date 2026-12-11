@@ -500,7 +500,7 @@ final class Bridge {
             if (context.getPackageManager().resolveActivity(intent, 0) == null) return false;
             context.startActivity(intent);
             return true;
-        } catch (ActivityNotFoundException | SecurityException e) {
+        } catch (Exception e) {   // settings, resolution and activity failures all end in false, never a crash
             return false;
         }
     }

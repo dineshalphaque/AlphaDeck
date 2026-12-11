@@ -749,7 +749,7 @@ try {
   await closed('dbl-back:hold');
 
   // ---- Away Off: double Back starts the TV's screensaver, not the built-in away screen (B) ----
-  await run(`(() => { window.__native = NATIVE; window.__sss = 0; window.NATIVE = { startSystemScreensaver: () => (window.__sss++, true) }; return true; })()`);
+  await run(`(() => { window.__savedNative = window.NATIVE; window.__sss = 0; window.NATIVE = { startSystemScreensaver: () => (window.__sss++, true) }; return true; })()`);
   await run(`IDLE = 0; poke()`);
   await reset();
   await dbl(); await sleep(200);
@@ -774,7 +774,7 @@ try {
   const adNull = await run(AWAY);
   report('ad-dbl-back:off-fail', adFail.sleeping === false && adFail.toasts > 0 && adNull.sleeping === false && adNull.toasts > 0, `false: toasts=${adFail.toasts} sleeping=${adFail.sleeping}; null: toasts=${adNull.toasts} sleeping=${adNull.sleeping}`);
 
-  await run(`(() => { window.NATIVE = window.__native; IDLE = 60000 * AWAY_MIN[J.away.i]; poke(); document.querySelectorAll('.hd-toast').forEach(t => t.remove()); delete window.__sss; return true; })()`);
+  await run(`(() => { window.NATIVE = window.__savedNative; delete window.__savedNative; IDLE = 60000 * AWAY_MIN[J.away.i]; poke(); document.querySelectorAll('.hd-toast').forEach(t => t.remove()); delete window.__sss; return true; })()`);
   await reset();
   await dbl(); await sleep(250);
   const adBack = await run(AWAY);

@@ -56,6 +56,11 @@ Added in Alpha Deck:
 - **Cleaner top bar**: realigned clock block that scales with the screen, no "OK Open/Switch" hint, and no
   "Updated" on the weather line.
 - **Own app id** (`com.alphaque.alphadeck`), so it installs alongside Home Deck.
+- **Double Back on Home** starts the away screen. With **Away screen** set to Off, it starts the TV's own screen
+  saver instead; if the TV has no Somnambulator, it falls back to the TV's SLEEP action, and shows
+  "No system screensaver" if no system screen saver is available.
+- **Pin** and **Unpin** in the Options menu now close it the normal way, so a deferred incoming-call prompt can show.
+- An incoming-call prompt deferred while a pop-up is open is kept through sleep and shows when the TV wakes.
 
 | | |
 |---|---|

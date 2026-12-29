@@ -11,7 +11,7 @@
   <a href="#install">Install</a> · <a href="#what-it-does">What it does</a> · <a href="#using-it">Using it</a> · <a href="#build-from-source">Build from source</a>
 </p>
 
-A lightweight launcher and home screen for Google TV and Android TV, based on [Home Deck](https://github.com/glidiandev/home-deck) v0.3 by
+A lightweight launcher and home screen for Google TV and Android TV, based on [Home Deck](https://github.com/glidiandev/home-deck) v0.3.1 by
 Glidian. Your apps as big glowing tiles, the art of whatever you're on filling the background, a music bar that shows
 what's playing, and your HDMI inputs named after the devices on them. No ads, no recommendation rows, and it works
 offline.
@@ -51,16 +51,11 @@ Added in Alpha Deck:
 
 - **Icon packs**: pick Default, CoreBuilds or the original art in Jump To.
 - **Row tilt**: Classic, Pinned left, Subtle or Off.
-- **Away screen Off** option.
+- **Away screen Off** option. With it off, Back twice on Home starts the TV's own screen saver instead of the away screen. If the TV has no Somnambulator, it falls back to the TV's SLEEP action, and shows "No system screensaver" if no system screen saver is available.
 - **Live network tile** that updates when the connection changes, plus network status in the top bar.
 - **Cleaner top bar**: realigned clock block that scales with the screen, no "OK Open/Switch" hint, and no
   "Updated" on the weather line.
 - **Own app id** (`com.alphaque.alphadeck`), so it installs alongside Home Deck.
-- **Double Back on Home** starts the away screen. With **Away screen** set to Off, it starts the TV's own screen
-  saver instead; if the TV has no Somnambulator, it falls back to the TV's SLEEP action, and shows
-  "No system screensaver" if no system screen saver is available.
-- **Pin** and **Unpin** in the Options menu now close it the normal way, so a deferred incoming-call prompt can show.
-- An incoming-call prompt deferred while a pop-up is open is kept through sleep and shows when the TV wakes.
 
 | | |
 |---|---|
@@ -77,6 +72,7 @@ Added in Alpha Deck:
 | OK | Open |
 | Hold OK | Options: open, pin, move, rename, hide, info, uninstall (on inputs: switch, name, audio out) |
 | Back | Climb back up to the row, the tab, then Home |
+| Back twice, quickly, on Home | Start the away screen |
 | Hold Back | Jump To |
 | Play/pause | Play or pause what's in the music bar |
 
@@ -231,7 +227,7 @@ Release APKs are built by GitHub Actions on this repo.
 
 - Based on [Home Deck](https://github.com/glidiandev/home-deck) by [Glidian](https://glidian.dev), which grew out of
   [KIDŌ](https://github.com/glidiandev/kido) and [cleanyourtv](https://github.com/Gathin23/cleanyourtv) by Gathin.
-- Alpha Deck changes by [dineshalphaque](https://github.com/dineshalphaque).
+- Alpha Deck changes by [dineshalphaque](https://github.com/dineshalphaque). His contributions to Home Deck in v0.3 and v0.3.1 are also in Alpha Deck: one way of handling every pop-up, with tests, Back twice for the away screen, and an HDMI prompt that waits its turn.
 - CoreBuilds icon and banner art from [Core Builds](https://github.com/brevityA/CoreBuildsApps), MIT,
   © 2026 Core Builds. Its license is in [`app/src/main/assets/www/icons/LICENSE-CoreBuilds`](app/src/main/assets/www/icons/LICENSE-CoreBuilds).
   App names and logos belong to their owners; Core Builds' MIT license grants no trademark rights.
